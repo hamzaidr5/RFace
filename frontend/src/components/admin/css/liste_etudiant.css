@@ -1,0 +1,201 @@
+/* liste_etudiant.css */
+
+/* --- Conteneur Principal --- */
+.list-container {
+  max-width: 1200px;
+  margin: 40px auto;
+  padding: 30px;
+  background-color: #f4f7f6; /* Fond très clair */
+  border-radius: 12px;
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  opacity: 0; /* Commence invisible pour l'animation d'apparition */
+  animation: fadeIn 0.8s ease-out forwards;
+}
+
+/* Ajoutez ceci dans liste_etudiant.css */
+
+.student-photo {
+    width: 80px;       /* Taille de l'image */
+    height: 80px;
+    border-radius: 15px; /* Rend l'image ronde */
+    object-fit: cover;  /* Assure que l'image couvre bien la zone sans déformation */
+    border: 3px solid #673ab7; /* Petite bordure décorative (Violet/Bleu) */
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+    transition: transform 0.3s ease;
+}
+
+.student-photo:hover {
+    transform: scale(1.1); /* Zoom léger au survol */
+}
+
+/* Assurez-vous que la cellule du tableau s'aligne bien */
+td {
+    vertical-align: middle;
+}
+
+@keyframes fadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Titre --- */
+h2 {
+  text-align: center;
+  color: #334e68; /* Bleu foncé pour le titre */
+  font-size: 2.5em;
+  margin-bottom: 30px;
+  position: relative;
+  letter-spacing: 1px;
+}
+
+h2::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 80px;
+  height: 5px;
+  background-color: #0000bb; /* Vert pour l'accentuation */
+  border-radius: 2px;
+  animation: underlineGrowth 1s ease-out;
+}
+
+@keyframes underlineGrowth {
+  from {
+    width: 0;
+  }
+  to {
+    width: 80px;
+  }
+}
+
+/* --- Tableau --- */
+table {
+  width: 100%;
+  border-collapse: collapse;
+  margin-bottom: 30px;
+  background-color: white;
+  border-radius: 8px;
+  overflow: hidden; /* Important pour les coins arrondis */
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+}
+
+/* En-tête du tableau */
+thead tr {
+  background-color: #bb0000; /* Vert */
+  color: white;
+  position: sticky;
+  top: 0;
+}
+
+th {
+  padding: 15px 10px;
+  text-align: left;
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+/* Corps du tableau */
+tbody tr {
+  border-bottom: 1px solid #ddd;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+tbody tr:nth-child(even) {
+  background-color: #f9f9f9; /* Rayures pour la lisibilité */
+}
+
+tbody tr:hover {
+  background-color: #e0f2f1; /* Survol doux */
+  transform: scale(1.005); /* Légère animation au survol */
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+  cursor: default;
+}
+
+td {
+  padding: 12px 10px;
+  color: #555;
+  font-size: 0.95em;
+}
+
+/* Animation des lignes (simule le chargement) */
+tbody tr {
+  opacity: 0;
+  animation: slideIn 0.5s ease-out forwards;
+}
+
+/* Délai de l'animation pour chaque ligne */
+tbody tr:nth-child(1) {
+  animation-delay: 0.1s;
+}
+tbody tr:nth-child(2) {
+  animation-delay: 0.2s;
+}
+tbody tr:nth-child(3) {
+  animation-delay: 0.3s;
+}
+tbody tr:nth-child(4) {
+  animation-delay: 0.4s;
+}
+tbody tr:nth-child(5) {
+  animation-delay: 0.5s;
+}
+/* Ajoutez d'autres :nth-child(n) pour plus de lignes */
+
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translateX(-20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(0);
+  }
+}
+
+/* --- Bouton Retour --- */
+.back-button {
+  display: block;
+  margin: 20px auto 0;
+  padding: 12px 25px;
+  background-color: #0500a0; /* Bleu foncé */
+  color: white;
+  border: none;
+  border-radius: 25px;
+  font-size: 1.1em;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.2s ease, box-shadow 0.3s ease;
+}
+
+.back-button:hover {
+  background-color: #a70808;
+  transform: translateY(-3px);
+  box-shadow: 0 8px 15px rgba(0, 0, 0, 0.2);
+}
+
+.back-button:active {
+  transform: translateY(0);
+}
+
+/* --- Responsivité de base pour les petits écrans --- */
+@media screen and (max-width: 900px) {
+  .list-container {
+    margin: 20px;
+    padding: 15px;
+  }
+
+  table {
+    display: block;
+    overflow-x: auto; /* Permet de scroller horizontalement */
+    white-space: nowrap;
+  }
+}

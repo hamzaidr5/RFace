@@ -1,0 +1,212 @@
+/* acceuil.css - Couleurs Rouge/Bleu/Magenta/Violet */
+
+/* --- Conteneur Principal et Fond --- */
+.page-container {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+  padding: 50px 20px;
+  /* Fond en dégradé subtil entre bleu et violet clair */
+  background: linear-gradient(135deg, #f0f4f8 0%, #e0e7ff 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  opacity: 0;
+  animation: pageFadeIn 0.8s ease-out forwards;
+}
+
+@keyframes pageFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Titre de la Page --- */
+.page-title {
+  color: #3f51b5; /* Bleu Indigo Profond */
+  font-size: 3em;
+  margin-bottom: 50px;
+  text-align: center;
+  position: relative;
+  font-weight: 600;
+}
+
+.page-title::after {
+  content: '';
+  position: absolute;
+  bottom: -10px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 100px;
+  height: 4px;
+  background-color: #e91e63; /* Magenta Vif */
+  border-radius: 2px;
+}
+
+/* --- Grille d'Actions (CRUD) --- */
+.actions-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 30px;
+  width: 100%;
+  max-width: 1200px;
+  margin-bottom: 40px;
+}
+
+/* --- Cartes d'Action (Base) --- */
+.action-card {
+  background-color: white;
+  padding: 30px;
+  border-radius: 12px;
+  box-shadow: 0 4px 15px rgba(0, 0, 0, 0.1);
+  text-align: center;
+  cursor: pointer;
+  transition: transform 0.3s ease, box-shadow 0.3s ease, border 0.3s ease;
+  position: relative;
+  overflow: hidden;
+  border: 3px solid transparent; /* Bordure par défaut transparente */
+}
+
+/* Effet de survol de la carte */
+.action-card:hover {
+  transform: translateY(-8px);
+  box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+}
+
+.action-card h2 {
+  font-size: 1.5em;
+  margin: 0;
+  color: #536dfe; /* Bleu-Violet par défaut */
+  transition: color 0.3s ease;
+}
+
+/* Animation et couleurs spécifiques pour les actions */
+
+/* Lister (Bleu Froid) */
+.actions-grid div:nth-child(1) h2,
+.actions-grid div:nth-child(5) h2 {
+  color: #2196f3; /* Bleu Vif */
+}
+.actions-grid div:nth-child(1):hover,
+.actions-grid div:nth-child(5):hover {
+  border-color: #2196f3;
+}
+
+/* Ajouter (Violet/Indigo) */
+.actions-grid div:nth-child(2) h2,
+.actions-grid div:nth-child(6) h2 {
+  color: #673ab7; /* Violet Profond */
+}
+.actions-grid div:nth-child(2):hover,
+.actions-grid div:nth-child(6):hover {
+  border-color: #673ab7;
+}
+
+/* Modifier (Magenta/Rose) */
+.actions-grid div:nth-child(3) h2,
+.actions-grid div:nth-child(7) h2 {
+  color: #e91e63; /* Magenta */
+}
+.actions-grid div:nth-child(3):hover,
+.actions-grid div:nth-child(7):hover {
+  border-color: #e91e63;
+}
+
+/* Supprimer (Rouge Vif) */
+.actions-grid div:nth-child(4) h2,
+.actions-grid div:nth-child(8) h2 {
+  color: #f44336; /* Rouge */
+}
+.actions-grid div:nth-child(4):hover,
+.actions-grid div:nth-child(8):hover {
+  border-color: #f44336;
+}
+
+/* --- Carte de Retour --- */
+.retour-card {
+  background-color: #3f51b5; /* Bleu Indigo Profond */
+  padding: 15px 40px;
+  border-radius: 8px;
+  text-align: center;
+  cursor: pointer;
+  transition: background-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
+}
+
+.retour-card h2 {
+  font-size: 1.2em;
+  margin: 0;
+  color: white;
+}
+
+.retour-card:hover {
+  background-color: #536dfe; /* Bleu-Violet Clair au survol */
+  transform: scale(1.05);
+  box-shadow: 0 10px 20px rgba(0, 0, 0, 0.25);
+}
+
+/* --- Animation d'Apparition des Cartes --- (Inchagé) */
+.action-card {
+  opacity: 0;
+  animation: cardSlideUp 0.6s ease-out forwards;
+}
+
+/* Délai d'apparition pour un effet "staggered" */
+.actions-grid div:nth-child(1) {
+  animation-delay: 0.1s;
+}
+.actions-grid div:nth-child(2) {
+  animation-delay: 0.2s;
+}
+.actions-grid div:nth-child(3) {
+  animation-delay: 0.3s;
+}
+.actions-grid div:nth-child(4) {
+  animation-delay: 0.4s;
+}
+.actions-grid div:nth-child(5) {
+  animation-delay: 0.5s;
+}
+.actions-grid div:nth-child(6) {
+  animation-delay: 0.6s;
+}
+.actions-grid div:nth-child(7) {
+  animation-delay: 0.7s;
+}
+.actions-grid div:nth-child(8) {
+  animation-delay: 0.8s;
+}
+
+@keyframes cardSlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(30px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* --- Media Queries pour la Responsivité --- (Inchangé) */
+@media (max-width: 900px) {
+  .actions-grid {
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 20px;
+  }
+  .page-title {
+    font-size: 2.5em;
+  }
+  .action-card {
+    padding: 20px;
+  }
+}
+
+@media (max-width: 600px) {
+  .actions-grid {
+    grid-template-columns: 1fr;
+  }
+}

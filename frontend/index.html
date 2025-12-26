@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Scanner Académique Facial</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+</head>
+
+<body>
+    <div class="container">
+        <header>
+            <h1>Reconnaissance Faciale Académique</h1>
+            <p>Scannez votre visage pour accéder à votre dossier étudiant</p>
+        </header>
+
+        <main>
+            <div class="scanner-container">
+                <div class="video-wrapper">
+                    <video id="video" autoplay muted></video>
+                    <canvas id="canvas" style="display:none;"></canvas>
+                    <div class="overlay">
+                        <div class="scanner-line"></div>
+                        <div class="corners"></div>
+                    </div>
+                </div>
+                <button id="capture-btn" class="primary-btn">
+                    <span class="icon">📸</span> Scanner le visage
+                </button>
+            </div>
+
+            <div id="result-container" class="hidden">
+                <div class="card">
+                    <div class="card-header">
+                        <h2>Identité Confirmée</h2>
+                        <span class="badge success">Vérifié</span>
+                    </div>
+                    <div class="card-body">
+                        <div class="student-info">
+                            <div class="info-group">
+                                <label>Nom Complet</label>
+                                <p id="student-name">--</p>
+                            </div>
+                            <div class="info-group">
+                                <label>ID Étudiant</label>
+                                <p id="student-id">--</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Filière</label>
+                                <p id="student-major">--</p>
+                            </div>
+                            <div class="info-group">
+                                <label>Année</label>
+                                <p id="student-year">--</p>
+                            </div>
+                            <div class="info-group highlight">
+                                <label>Moyenne (GPA)</label>
+                                <p id="student-gpa">--</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div id="error-container" class="hidden">
+                <div class="card error">
+                    <div class="card-body">
+                        <p id="error-message">Visage non reconnu ou erreur de connexion.</p>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+
+</html>

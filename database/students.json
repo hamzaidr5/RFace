@@ -1,0 +1,22 @@
+[
+    {
+        "id": "123456",
+        "name": "Hamza Etudiant",
+        "image_file": "student1.png",
+        "info": {
+            "major": "Computer Science",
+            "gpa": "3.8",
+            "year": "M1"
+        }
+    },
+    {
+        "id": "654321",
+        "name": "Etudiant 2",
+        "image_file": "student2.png",
+        "info": {
+            "major": "Artificial Intelligence",
+            "gpa": "3.9",
+            "year": "M2"
+        }
+    }
+]

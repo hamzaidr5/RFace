@@ -1,0 +1,133 @@
+.search-container {
+  max-width: 600px;
+  margin: 30px auto;
+  padding: 20px;
+  background: white;
+  border-radius: 8px;
+  box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.search-container h2 {
+  text-align: center;
+  margin-bottom: 20px;
+  color: #333;
+}
+
+.search-buttons {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+  justify-content: center;
+}
+
+.search-buttons .btn {
+  padding: 10px 20px;
+  border: 2px solid #007bff;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: all 0.3s;
+}
+
+.search-buttons .btn-active {
+  background-color: #007bff;
+  color: white;
+}
+
+.search-buttons .btn-inactive {
+  background-color: white;
+  color: #007bff;
+}
+
+.search-buttons .btn:hover {
+  background-color: #007bff;
+  color: white;
+}
+
+.search-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 20px;
+}
+
+.search-input {
+  flex: 1;
+  padding: 10px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 16px;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #007bff;
+  box-shadow: 0 0 5px rgba(0, 123, 255, 0.3);
+}
+
+.btn-search {
+  padding: 10px 20px;
+  background-color: #28a745;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: background-color 0.3s;
+}
+
+.btn-search:hover:not(:disabled) {
+  background-color: #218838;
+}
+
+.btn-search:disabled {
+  background-color: #ccc;
+  cursor: not-allowed;
+}
+
+.error-message {
+  color: #dc3545;
+  text-align: center;
+  margin-bottom: 15px;
+  padding: 10px;
+  background-color: #f8d7da;
+  border-radius: 5px;
+}
+
+.result-card {
+  background-color: #f9f9f9;
+  border-left: 4px solid #007bff;
+  padding: 20px;
+  border-radius: 5px;
+}
+
+.result-card h3 {
+  margin-top: 0;
+  color: #333;
+}
+
+.result-table {
+  width: 100%;
+  border-collapse: collapse;
+}
+
+.result-table tr {
+  border-bottom: 1px solid #ddd;
+}
+
+.result-table tr:last-child {
+  border-bottom: none;
+}
+
+.result-table td {
+  padding: 10px;
+}
+
+.result-table td:first-child {
+  font-weight: bold;
+  width: 40%;
+  color: #555;
+}
+
+.result-table td:last-child {
+  color: #333;
+}
