@@ -1,4 +1,5 @@
 env_django/
+backend/ai/venv/
 .vs/
 __pycache__/
 *.pyc
